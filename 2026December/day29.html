@@ -3,27 +3,54 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>December 29, 2026 — Still Waters Devotional</title>
-  <meta name="description" content="The Sacrifice of Thanksgiving — Still Waters Daily Devotional" />
-  <meta property="og:title" content="The Sacrifice of Thanksgiving — Still Waters" />
+  <title>December 29, 2026 — The Sacrifice of Thanksgiving | Still Waters Devotional</title>
+  <meta name="description" content="December 29, 2026 — The Sacrifice of Thanksgiving. Still Waters Daily Devotional." />
+  <meta property="og:title" content="The Sacrifice of Thanksgiving — December 29, 2026 | Still Waters" />
   <meta property="og:description" content="“Offer to God thanksgiving, and pay your vows to the Most High.” (Psalm 50:14, NKJV)" />
   <meta property="og:type" content="article" />
+  <meta property="og:image" content="https://swdevotional.netlify.app/share-banner.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Still Waters Daily Devotional" />
+  <meta name="twitter:card" content="summary_large_image" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
       --bg:            #0d1b2a;
+      --header-bg:     linear-gradient(160deg, #0a1525 0%, #1a3050 60%, #0d1b2a 100%);
       --card-bg:       #132235;
+      --card-hov:      #1b3050;
       --gold:          #c9a84c;
       --gold-lt:       #e8c97a;
       --cream:         #e8dcc8;
       --muted:         #8a9bb0;
-      --border:        rgba(201,168,76,0.18);
-
+      --border:        rgba(201,168,76,0.22);
       --mv-bg:         #120e24;
       --mv-border:     #2d2250;
+      --mv-label:      #9b82e8;
       --prayer-bg:     #0a1f18;
       --prayer-border: #184836;
+      --prayer-label:  #40b585;
+      --body-size:     1.08rem;
+    }
+
+    html.light-mode {
+      --bg:            #faf6ee;
+      --header-bg:     linear-gradient(160deg, #f1e9d8 0%, #e7dcc4 60%, #f5efe2 100%);
+      --card-bg:       #f2ead9;
+      --card-hov:      #e8dcc4;
+      --gold:          #9a741c;
+      --gold-lt:       #6d4f0c;
+      --cream:         #1f1a14;
+      --muted:         #594f43;
+      --border:        rgba(154,116,28,0.28);
+      --mv-bg:         #f1eef9;
+      --mv-border:     #c7bce6;
+      --mv-label:      #4d378a;
+      --prayer-bg:     #ebf6f1;
+      --prayer-border: #a9d6c3;
+      --prayer-label:  #166546;
     }
 
     body {
@@ -34,31 +61,56 @@
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
     a:focus-visible,
     button:focus-visible {
-      outline: 2px solid var(--gold-lt);
-      outline-offset: 3px;
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
     }
 
     /* ─── TOP HEADER ─── */
     header {
-      background: linear-gradient(160deg, #0a1525 0%, #1a3050 60%, #0d1b2a 100%);
+      background: var(--header-bg);
       border-bottom: 1px solid var(--border);
       text-align: center;
-      padding: 40px 20px 32px;
+      padding: 28px 20px 32px;
+    }
+    .top-bar {
+      max-width: 800px;
+      margin: 0 auto 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
     .back-link {
-      display: inline-block;
-      color: var(--gold);
+      color: var(--gold-lt);
       font-family: 'Segoe UI', sans-serif;
       font-size: 0.85rem;
       text-decoration: none;
-      margin-bottom: 16px;
-      transition: opacity 0.2s;
     }
-    .back-link:hover { opacity: 0.8; }
+    .back-link:hover { text-decoration: underline; }
+    .reader-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .ctrl-btn {
+      background: var(--card-bg);
+      color: var(--cream);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .ctrl-btn:hover { background: var(--card-hov); }
+
     .date-badge {
       color: var(--gold-lt);
       font-family: 'Segoe UI', sans-serif;
@@ -71,47 +123,52 @@
       font-size: clamp(2rem, 5vw, 3rem);
       color: var(--gold-lt);
       font-weight: 400;
-      letter-spacing: 1px;
+      letter-spacing: 0.5px;
+      line-height: 1.2;
     }
 
     /* ─── MAIN CONTENT ─── */
     main {
-      max-width: 680px;
+      max-width: 800px;
       width: 100%;
       margin: 0 auto;
       padding: 40px 20px 60px;
       flex: 1;
     }
 
-    /* Scripture Header Box */
     .scripture-box {
       background: var(--card-bg);
       border-left: 3px solid var(--gold);
-      padding: 24px 28px;
+      padding: 22px 26px;
       border-radius: 8px;
       margin-bottom: 32px;
       font-style: italic;
-      font-size: 1.08rem;
+      font-size: calc(var(--body-size) * 0.98);
       color: var(--cream);
     }
 
-    /* Body Paragraphs */
     .content p {
-      margin-bottom: 24px;
-      font-size: 1.1rem;
+      margin-bottom: 22px;
+      font-size: var(--body-size);
       line-height: 1.8;
       text-align: left;
     }
 
-    /* Color-Coded Cards */
+    .verse-divider {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 34px 0 26px;
+    }
+
     .panel-card {
       border-radius: 10px;
-      padding: 24px 28px;
-      margin: 28px 0;
+      padding: 22px 26px;
+      margin: 22px 0;
     }
     .panel-card.mv-card {
       background: var(--mv-bg);
       border: 1px solid var(--mv-border);
+      margin-top: 0;
     }
     .panel-card.prayer-card {
       background: var(--prayer-bg);
@@ -122,39 +179,42 @@
       font-size: 0.75rem;
       letter-spacing: 2px;
       text-transform: uppercase;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 600;
+      margin-bottom: 10px;
+      font-weight: 700;
     }
-    .mv-card .panel-title { color: #8b72de; }
-    .prayer-card .panel-title { color: #40b585; }
+    .mv-card .panel-title { color: var(--mv-label); }
+    .prayer-card .panel-title { color: var(--prayer-label); }
 
     .panel-text {
       font-style: italic;
-      font-size: 1.08rem;
+      font-size: var(--body-size);
     }
-    .mv-ref {
-      font-style: normal;
+    .verse-ref {
       display: block;
-      margin-top: 6px;
+      margin-top: 8px;
+      font-style: normal;
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      font-variant: small-caps;
+      color: var(--gold-lt);
     }
 
     /* ─── SHARE BUTTON ─── */
     .share-container {
       text-align: center;
-      margin: 40px 0 20px;
+      margin: 36px 0 18px;
     }
     .share-btn {
       background: var(--gold);
       color: #0a1525;
       border: none;
-      padding: 12px 30px;
+      padding: 12px 28px;
       border-radius: 25px;
-      font-weight: bold;
-      font-family: 'Georgia', 'Segoe UI', serif;
-      font-size: 0.95rem;
+      font-weight: 700;
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 0.92rem;
       cursor: pointer;
       transition: transform 0.15s, background 0.15s;
     }
@@ -162,21 +222,28 @@
       transform: translateY(-2px);
       background: var(--gold-lt);
     }
+    .share-status {
+      min-height: 20px;
+      margin-top: 8px;
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 0.82rem;
+      color: var(--gold-lt);
+    }
 
     /* ─── NAVIGATION BUTTONS ─── */
     .nav-buttons {
       display: flex;
       justify-content: space-between;
-      gap: 12px;
       align-items: center;
-      margin-top: 30px;
+      gap: 12px;
+      margin-top: 28px;
       padding-top: 20px;
     }
     .nav-btn {
       background: var(--card-bg);
-      color: var(--gold);
+      color: var(--gold-lt);
       border: 1px solid var(--border);
-      padding: 10px 20px;
+      padding: 10px 18px;
       border-radius: 8px;
       text-decoration: none;
       font-family: 'Segoe UI', sans-serif;
@@ -184,12 +251,7 @@
       transition: background 0.2s, border-color 0.2s;
     }
     .nav-btn:hover {
-      background: #1b3050;
-      border-color: rgba(201,168,76,0.4);
-    }
-    .nav-btn.disabled {
-      opacity: 0.35;
-      pointer-events: none;
+      background: var(--card-hov);
     }
   </style>
 <script>
@@ -223,88 +285,142 @@
 <body>
 
   <header>
-    <a href="index.html" class="back-link">← Back to Calendar</a>
+    <div class="top-bar">
+      <a href="index.html" class="back-link">← Back to Calendar</a>
+      <div class="reader-controls" role="group" aria-label="Reading preferences">
+        <button type="button" class="ctrl-btn" id="fontDec" aria-label="Decrease text size">A−</button>
+        <button type="button" class="ctrl-btn" id="fontInc" aria-label="Increase text size">A+</button>
+        <button type="button" class="ctrl-btn" id="themeToggle" aria-label="Switch color theme">☀️ Light</button>
+      </div>
+    </div>
     <div class="date-badge">DECEMBER 29</div>
-    <h1>The Sacrifice of Thanksgiving</h1>
+    <h1 id="devotionalHeading">The Sacrifice of Thanksgiving</h1>
   </header>
 
   <main>
-    <blockquote class="scripture-box">
+    <div class="scripture-box">
       “Therefore by Him let us continually offer the sacrifice of praise to God, that is, the fruit of our lips, giving thanks to His name.” (Hebrews 13:15, NKJV)
-    </blockquote>
+    </div>
 
-    <div class="content">
+    <div class="content" id="devotionalBody">
       <p>One of the most marvellous differences between the Old Testament and the New is the matter of sacrifice. Under the Law of Moses, sacrifices were very literal: a scapegoat was a real goat, and a black sheep was a literal sheep. Yet sacrifices were largely an expression of gratitude: gratitude for the provision, protection, forgiveness, and all-round presence of God.</p>
 <p>In the New Testament, because of the provision of the blood of Christ Jesus, things are slightly different. We are still very grateful, yes, and we still offer sacrifices, certainly. However, we express our gratitude to God through what the Bible calls the ‘fruit of our lips,’ meaning heartfelt words (Hebrews 13:15).</p>
 <p>Speaking words of thanks, even muttering them, pleases God greatly. Derek Prince said that this is something we must make a habit. According to him, he became so sensitive to speaking words of thanks to God that he found himself unable to grumble about anything, however big or small.</p>
 <p>Let us also make it a habit to thank God for everything and anything, any time and every time. One, it keeps us conscious of His presence in our lives. Two, it pleases Him greatly, even more than offerings of bulls and bundles.</p>
     </div>
 
-    <section class="panel-card mv-card" aria-labelledby="mv-heading">
-      <h2 class="panel-title" id="mv-heading">
-        <span aria-hidden="true">📖</span>
-        <span>MEMORY VERSE</span>
-      </h2>
-      <p class="panel-text">
-        “Offer to God thanksgiving, and pay your vows to the Most High.”
-        <span class="mv-ref">(Psalm 50:14, NKJV)</span>
-      </p>
-    </section>
+    <hr class="verse-divider" />
 
-    <section class="panel-card prayer-card" aria-labelledby="prayer-heading">
-      <h2 class="panel-title" id="prayer-heading">
-        <span aria-hidden="true">🙏</span>
-        <span>PRAYER</span>
-      </h2>
-      <p class="panel-text">
-        Lord, receive the sacrifice of thanksgiving from my lips today. Teach me to thank You at all times. Amen.
-      </p>
-    </section>
-
-    <div class="share-container">
-      <button class="share-btn" id="shareBtn" type="button">
-        <span aria-hidden="true">📤</span>
-        <span id="shareLabel">Share Today’s Devotional</span>
-      </button>
+    <div class="panel-card mv-card">
+      <div class="panel-title">📖 MEMORY VERSE</div>
+      <div class="panel-text">
+        <span id="memVerseText">“Offer to God thanksgiving, and pay your vows to the Most High.”</span>
+        <span class="verse-ref" id="memVerseRef">Psalm 50:14, NKJV</span>
+      </div>
     </div>
 
-    <nav class="nav-buttons" aria-label="Daily navigation">
+    <div class="panel-card prayer-card">
+      <div class="panel-title">🙏 PRAYER</div>
+      <div class="panel-text">
+        Lord, receive the sacrifice of thanksgiving from my lips today. Teach me to thank You at all times. Amen.
+      </div>
+    </div>
+
+    <div class="share-container">
+      <button type="button" class="share-btn" id="shareBtn">📤 Share Today’s Devotional</button>
+      <div class="share-status" id="shareStatus" role="status" aria-live="polite"></div>
+    </div>
+
+    <div class="nav-buttons">
       <a href="day28.html" class="nav-btn">← Previous Day</a>
       <a href="day30.html" class="nav-btn">Next Day →</a>
-    </nav>
+    </div>
   </main>
 
 <script>
-  const shareBtn = document.getElementById('shareBtn');
-  const shareLabel = document.getElementById('shareLabel');
+  (function() {
+    const THEME_KEY = 'sw_theme';
+    const SIZE_KEY  = 'sw_font_rem';
+    const MIN_REM   = 0.92;
+    const MAX_REM   = 1.45;
+    const STEP_REM  = 0.08;
 
-  shareBtn.addEventListener('click', async () => {
-    const headingText = document.querySelector('h1').textContent.trim();
-    const shareData = {
-      title: 'Still Waters Devotional',
-      text: `Read today’s devotional: ${headingText}`,
-      url: window.location.href
-    };
+    const root = document.documentElement;
+    const themeBtn = document.getElementById('themeToggle');
+    const fontDec  = document.getElementById('fontDec');
+    const fontInc  = document.getElementById('fontInc');
 
-    if (navigator.share) {
-      try {
-        await navigator.share(shareData);
-        return;
-      } catch (e) {
-        if (e && e.name === 'AbortError') return;
-      }
+    function applyTheme(mode) {
+      const isLight = mode === 'light';
+      root.classList.toggle('light-mode', isLight);
+      themeBtn.textContent = isLight ? '🌙 Dark' : '☀️ Light';
+      try { localStorage.setItem(THEME_KEY, isLight ? 'light' : 'dark'); } catch (e) {}
     }
 
+    function applyFontSize(remVal) {
+      const clamped = Math.min(MAX_REM, Math.max(MIN_REM, Number(remVal.toFixed(2))));
+      document.body.style.setProperty('--body-size', `${clamped}rem`);
+      try { localStorage.setItem(SIZE_KEY, String(clamped)); } catch (e) {}
+      return clamped;
+    }
+
+    let savedTheme = 'dark';
+    let savedSize  = 1.08;
     try {
-      await navigator.clipboard.writeText(window.location.href);
-      shareLabel.textContent = 'Link copied ✓';
-      setTimeout(() => {
-        shareLabel.textContent = 'Share Today’s Devotional';
-      }, 2000);
-    } catch (e) {
-      window.prompt('Copy this link to share:', window.location.href);
-    }
-  });
+      const t = localStorage.getItem(THEME_KEY);
+      if (t === 'light' || t === 'dark') savedTheme = t;
+      const s = parseFloat(localStorage.getItem(SIZE_KEY));
+      if (!Number.isNaN(s)) savedSize = s;
+    } catch (e) {}
+
+    applyTheme(savedTheme);
+    let currentSize = applyFontSize(savedSize);
+
+    themeBtn.addEventListener('click', () => {
+      applyTheme(root.classList.contains('light-mode') ? 'dark' : 'light');
+    });
+
+    fontDec.addEventListener('click', () => {
+      currentSize = applyFontSize(currentSize - STEP_REM);
+    });
+
+    fontInc.addEventListener('click', () => {
+      currentSize = applyFontSize(currentSize + STEP_REM);
+    });
+
+    const shareBtn = document.getElementById('shareBtn');
+    const shareStatus = document.getElementById('shareStatus');
+
+    shareBtn.addEventListener('click', async () => {
+      const title = document.getElementById('devotionalHeading').textContent.trim();
+      const verse = document.getElementById('memVerseText').textContent.trim();
+      const ref   = document.getElementById('memVerseRef').textContent.trim();
+      const url   = window.location.href;
+
+      const shareText = `${title}\n\n"${verse}" (${ref})\n\nRead Still Waters: ${url}`;
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: `${title} — Still Waters Devotional`,
+            text: shareText,
+            url: url
+          });
+          shareStatus.textContent = '';
+          return;
+        } catch (e) {
+          if (e && e.name === 'AbortError') return;
+        }
+      }
+
+      try {
+        await navigator.clipboard.writeText(shareText);
+        shareStatus.textContent = 'Devotional & verse copied to clipboard.';
+      } catch (e) {
+        shareStatus.textContent = url;
+      }
+    });
+  })();
 </script>
 </body>
 </html>

@@ -453,17 +453,19 @@ december_devotionals = [
     }
 ]
 
-# Read template file from the current directory
-template_path = "devotional-template.html"
+script_dir = os.path.dirname(os.path.abspath(__file__))
+
+# Read shared master template from the root project folder (parent of 2026December)
+template_path = os.path.normpath(os.path.join(script_dir, "..", "devotional-template.html"))
 if not os.path.exists(template_path):
-    print(f"Error: Template file '{template_path}' not found in the current directory.")
+    print(f"Error: Template file '{template_path}' not found.")
     exit(1)
 
 with open(template_path, "r", encoding="utf-8") as f:
     template_content = f.read()
 
-# Output directly to current directory
-output_dir = "."
+# Output to the folder containing this script (2026December)
+output_dir = script_dir
 total_days = len(december_devotionals)
 
 # Generate individual HTML files
@@ -529,4 +531,4 @@ for entry in december_devotionals:
     with open(file_path, "w", encoding="utf-8") as f:
         f.write(page_html)
 
-print(f"Successfully generated all {total_days} guarded HTML pages in the current folder.")
+print(f"Successfully generated all {total_days} guarded HTML pages in '{output_dir}'.")
