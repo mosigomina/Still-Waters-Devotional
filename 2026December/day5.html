@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>December 5, 2026 — Still Waters Devotional</title>
+  <meta name="description" content="He Is Good — Still Waters Daily Devotional" />
+  <meta property="og:title" content="He Is Good — Still Waters" />
+  <meta property="og:description" content="“Enter his gates with thanksgiving and his courts with praise; give thanks to him and praise his name.” (Psalm 100:4, NIV)" />
+  <meta property="og:type" content="article" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:            #0d1b2a;
+      --card-bg:       #132235;
+      --gold:          #c9a84c;
+      --gold-lt:       #e8c97a;
+      --cream:         #e8dcc8;
+      --muted:         #8a9bb0;
+      --border:        rgba(201,168,76,0.18);
+
+      --mv-bg:         #120e24;
+      --mv-border:     #2d2250;
+      --prayer-bg:     #0a1f18;
+      --prayer-border: #184836;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--cream);
+      font-family: 'Georgia', serif;
+      line-height: 1.8;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--gold-lt);
+      outline-offset: 3px;
+    }
+
+    /* ─── TOP HEADER ─── */
+    header {
+      background: linear-gradient(160deg, #0a1525 0%, #1a3050 60%, #0d1b2a 100%);
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+      padding: 40px 20px 32px;
+    }
+    .back-link {
+      display: inline-block;
+      color: var(--gold);
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 0.85rem;
+      text-decoration: none;
+      margin-bottom: 16px;
+      transition: opacity 0.2s;
+    }
+    .back-link:hover { opacity: 0.8; }
+    .date-badge {
+      color: var(--gold-lt);
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    header h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      color: var(--gold-lt);
+      font-weight: 400;
+      letter-spacing: 1px;
+    }
+
+    /* ─── MAIN CONTENT ─── */
+    main {
+      max-width: 680px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 40px 20px 60px;
+      flex: 1;
+    }
+
+    /* Scripture Header Box */
+    .scripture-box {
+      background: var(--card-bg);
+      border-left: 3px solid var(--gold);
+      padding: 24px 28px;
+      border-radius: 8px;
+      margin-bottom: 32px;
+      font-style: italic;
+      font-size: 1.08rem;
+      color: var(--cream);
+    }
+
+    /* Body Paragraphs */
+    .content p {
+      margin-bottom: 24px;
+      font-size: 1.1rem;
+      line-height: 1.8;
+      text-align: left;
+    }
+
+    /* Color-Coded Cards */
+    .panel-card {
+      border-radius: 10px;
+      padding: 24px 28px;
+      margin: 28px 0;
+    }
+    .panel-card.mv-card {
+      background: var(--mv-bg);
+      border: 1px solid var(--mv-border);
+    }
+    .panel-card.prayer-card {
+      background: var(--prayer-bg);
+      border: 1px solid var(--prayer-border);
+    }
+    .panel-title {
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+    .mv-card .panel-title { color: #8b72de; }
+    .prayer-card .panel-title { color: #40b585; }
+
+    .panel-text {
+      font-style: italic;
+      font-size: 1.08rem;
+    }
+    .mv-ref {
+      font-style: normal;
+      display: block;
+      margin-top: 6px;
+    }
+
+    /* ─── SHARE BUTTON ─── */
+    .share-container {
+      text-align: center;
+      margin: 40px 0 20px;
+    }
+    .share-btn {
+      background: var(--gold);
+      color: #0a1525;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 25px;
+      font-weight: bold;
+      font-family: 'Georgia', 'Segoe UI', serif;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.15s;
+    }
+    .share-btn:hover {
+      transform: translateY(-2px);
+      background: var(--gold-lt);
+    }
+
+    /* ─── NAVIGATION BUTTONS ─── */
+    .nav-buttons {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      margin-top: 30px;
+      padding-top: 20px;
+    }
+    .nav-btn {
+      background: var(--card-bg);
+      color: var(--gold);
+      border: 1px solid var(--border);
+      padding: 10px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 0.88rem;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .nav-btn:hover {
+      background: #1b3050;
+      border-color: rgba(201,168,76,0.4);
+    }
+    .nav-btn.disabled {
+      opacity: 0.35;
+      pointer-events: none;
+    }
+  </style>
+<script>
+  (function() {
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Africa/Lagos',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit'
+    }).format(new Date()).split('-');
+
+    const currentYear = Number(parts[0]);
+    const currentMonth = Number(parts[1]) - 1; // 11 = December
+    const currentDay = Number(parts[2]);
+
+    const pageYear = 2026;
+    const pageMonth = 11;
+    const pageDay = 5;
+
+    if (
+      currentYear < pageYear ||
+      (currentYear === pageYear && currentMonth < pageMonth) ||
+      (currentYear === pageYear && currentMonth === pageMonth && currentDay < pageDay)
+    ) {
+      alert("This devotional is not available yet. It will unlock on December 5. Redirecting to today's reading.");
+      window.location.href = "../index.html";
+    }
+  })();
+</script>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="back-link">← Back to Calendar</a>
+    <div class="date-badge">DECEMBER 5</div>
+    <h1>He Is Good</h1>
+  </header>
+
+  <main>
+    <blockquote class="scripture-box">
+      “For the Lord is good and his love endures forever; his faithfulness continues through all generations.” (Psalm 100:5, NIV)
+    </blockquote>
+
+    <div class="content">
+      <p>The goodness of God is His very nature. His goodness stays the same whether things are going well with us or life takes an unpleasant turn. Today’s anchor text emphasises the simple truth that the Lord is good, His mercy is everlasting, and His faithfulness endures through every generation.</p>
+<p>Are our circumstances difficult? As long as God is good, we can still give thanks. Have we become preoccupied with the things we are waiting for and thus forgotten to acknowledge the goodness of the One who has kept us? Let us not become like those who measure God’s goodness by what He gives, forgetting that His very nature is goodness.</p>
+<p>Thanksgiving, therefore, should rest on the unchanging character of God, however perfect or imperfect our circumstances may be. Whether He has answered all our prayers, provided all our needs, and turned all our situations around, or has done none of it yet, we give thanks because He is God, and He is good.</p>
+<p>There will be seasons when the answers are delayed, the journey is uncertain, and the heart is burdened, but none of these changes who God is. A heart that understands God’s goodness will always find a reason to worship, even in the middle of unanswered questions.</p>
+<p>Today, let your gratitude be rooted in who God is as well as in what He has done. He is good all the time, and that alone is reason enough to give Him thanks.</p>
+    </div>
+
+    <section class="panel-card mv-card" aria-labelledby="mv-heading">
+      <h2 class="panel-title" id="mv-heading">
+        <span aria-hidden="true">📖</span>
+        <span>MEMORY VERSE</span>
+      </h2>
+      <p class="panel-text">
+        “Enter his gates with thanksgiving and his courts with praise; give thanks to him and praise his name.”
+        <span class="mv-ref">(Psalm 100:4, NIV)</span>
+      </p>
+    </section>
+
+    <section class="panel-card prayer-card" aria-labelledby="prayer-heading">
+      <h2 class="panel-title" id="prayer-heading">
+        <span aria-hidden="true">🙏</span>
+        <span>PRAYER</span>
+      </h2>
+      <p class="panel-text">
+        Lord, You are good, always. We rest out thanks on who You are, not only on what You give. Amen.
+      </p>
+    </section>
+
+    <div class="share-container">
+      <button class="share-btn" id="shareBtn" type="button">
+        <span aria-hidden="true">📤</span>
+        <span id="shareLabel">Share Today’s Devotional</span>
+      </button>
+    </div>
+
+    <nav class="nav-buttons" aria-label="Daily navigation">
+      <a href="day4.html" class="nav-btn">← Previous Day</a>
+      <a href="day6.html" class="nav-btn">Next Day →</a>
+    </nav>
+  </main>
+
+<script>
+  const shareBtn = document.getElementById('shareBtn');
+  const shareLabel = document.getElementById('shareLabel');
+
+  shareBtn.addEventListener('click', async () => {
+    const headingText = document.querySelector('h1').textContent.trim();
+    const shareData = {
+      title: 'Still Waters Devotional',
+      text: `Read today’s devotional: ${headingText}`,
+      url: window.location.href
+    };
+
+    if (navigator.share) {
+      try {
+        await navigator.share(shareData);
+        return;
+      } catch (e) {
+        if (e && e.name === 'AbortError') return;
+      }
+    }
+
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      shareLabel.textContent = 'Link copied ✓';
+      setTimeout(() => {
+        shareLabel.textContent = 'Share Today’s Devotional';
+      }, 2000);
+    } catch (e) {
+      window.prompt('Copy this link to share:', window.location.href);
+    }
+  });
+</script>
+</body>
+</html>

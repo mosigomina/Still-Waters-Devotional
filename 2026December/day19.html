@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>December 19, 2026 — Still Waters Devotional</title>
+  <meta name="description" content="Daily Bread — Still Waters Daily Devotional" />
+  <meta property="og:title" content="Daily Bread — Still Waters" />
+  <meta property="og:description" content="“The eyes of all look expectantly to You, and You give them their food in due season. You open Your hand and satisfy the desire of every living thing.” (Psalm 145:15–16, NKJV)" />
+  <meta property="og:type" content="article" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:            #0d1b2a;
+      --card-bg:       #132235;
+      --gold:          #c9a84c;
+      --gold-lt:       #e8c97a;
+      --cream:         #e8dcc8;
+      --muted:         #8a9bb0;
+      --border:        rgba(201,168,76,0.18);
+
+      --mv-bg:         #120e24;
+      --mv-border:     #2d2250;
+      --prayer-bg:     #0a1f18;
+      --prayer-border: #184836;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--cream);
+      font-family: 'Georgia', serif;
+      line-height: 1.8;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--gold-lt);
+      outline-offset: 3px;
+    }
+
+    /* ─── TOP HEADER ─── */
+    header {
+      background: linear-gradient(160deg, #0a1525 0%, #1a3050 60%, #0d1b2a 100%);
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+      padding: 40px 20px 32px;
+    }
+    .back-link {
+      display: inline-block;
+      color: var(--gold);
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 0.85rem;
+      text-decoration: none;
+      margin-bottom: 16px;
+      transition: opacity 0.2s;
+    }
+    .back-link:hover { opacity: 0.8; }
+    .date-badge {
+      color: var(--gold-lt);
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    header h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      color: var(--gold-lt);
+      font-weight: 400;
+      letter-spacing: 1px;
+    }
+
+    /* ─── MAIN CONTENT ─── */
+    main {
+      max-width: 680px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 40px 20px 60px;
+      flex: 1;
+    }
+
+    /* Scripture Header Box */
+    .scripture-box {
+      background: var(--card-bg);
+      border-left: 3px solid var(--gold);
+      padding: 24px 28px;
+      border-radius: 8px;
+      margin-bottom: 32px;
+      font-style: italic;
+      font-size: 1.08rem;
+      color: var(--cream);
+    }
+
+    /* Body Paragraphs */
+    .content p {
+      margin-bottom: 24px;
+      font-size: 1.1rem;
+      line-height: 1.8;
+      text-align: left;
+    }
+
+    /* Color-Coded Cards */
+    .panel-card {
+      border-radius: 10px;
+      padding: 24px 28px;
+      margin: 28px 0;
+    }
+    .panel-card.mv-card {
+      background: var(--mv-bg);
+      border: 1px solid var(--mv-border);
+    }
+    .panel-card.prayer-card {
+      background: var(--prayer-bg);
+      border: 1px solid var(--prayer-border);
+    }
+    .panel-title {
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+    .mv-card .panel-title { color: #8b72de; }
+    .prayer-card .panel-title { color: #40b585; }
+
+    .panel-text {
+      font-style: italic;
+      font-size: 1.08rem;
+    }
+    .mv-ref {
+      font-style: normal;
+      display: block;
+      margin-top: 6px;
+    }
+
+    /* ─── SHARE BUTTON ─── */
+    .share-container {
+      text-align: center;
+      margin: 40px 0 20px;
+    }
+    .share-btn {
+      background: var(--gold);
+      color: #0a1525;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 25px;
+      font-weight: bold;
+      font-family: 'Georgia', 'Segoe UI', serif;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.15s;
+    }
+    .share-btn:hover {
+      transform: translateY(-2px);
+      background: var(--gold-lt);
+    }
+
+    /* ─── NAVIGATION BUTTONS ─── */
+    .nav-buttons {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      margin-top: 30px;
+      padding-top: 20px;
+    }
+    .nav-btn {
+      background: var(--card-bg);
+      color: var(--gold);
+      border: 1px solid var(--border);
+      padding: 10px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 0.88rem;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .nav-btn:hover {
+      background: #1b3050;
+      border-color: rgba(201,168,76,0.4);
+    }
+    .nav-btn.disabled {
+      opacity: 0.35;
+      pointer-events: none;
+    }
+  </style>
+<script>
+  (function() {
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Africa/Lagos',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit'
+    }).format(new Date()).split('-');
+
+    const currentYear = Number(parts[0]);
+    const currentMonth = Number(parts[1]) - 1; // 11 = December
+    const currentDay = Number(parts[2]);
+
+    const pageYear = 2026;
+    const pageMonth = 11;
+    const pageDay = 19;
+
+    if (
+      currentYear < pageYear ||
+      (currentYear === pageYear && currentMonth < pageMonth) ||
+      (currentYear === pageYear && currentMonth === pageMonth && currentDay < pageDay)
+    ) {
+      alert("This devotional is not available yet. It will unlock on December 19. Redirecting to today's reading.");
+      window.location.href = "../index.html";
+    }
+  })();
+</script>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="back-link">← Back to Calendar</a>
+    <div class="date-badge">DECEMBER 19</div>
+    <h1>Daily Bread</h1>
+  </header>
+
+  <main>
+    <blockquote class="scripture-box">
+      “Give us this day our daily bread.” (Matthew 6:11, NKJV)
+    </blockquote>
+
+    <div class="content">
+      <p>Jesus taught us to pray, “Give us this day our daily bread.” Bread for the whole year is not on the list. God wants to provide for you one day at a time.</p>
+<p>You may not know how tomorrow’s rent will be paid. You may not know where next week’s food will come from. But look at today: God has given you today. He has fed you today. He has kept you today.</p>
+<p>Every meal you eat is a love letter from God. It is Him saying, “I see you. I have not forgotten you. I care for you.”</p>
+<p>When the Israelites were in the wilderness, God gave them manna every morning (Exodus 16). If they tried to store it for tomorrow, it would spoil, because God wanted them to learn to trust Him daily. He is still the same God.</p>
+<p>He opens His hand and satisfies every living thing, leaving no one out. If He feeds the birds that do not have a job, a shop, or a salary, how much more will He feed you, His child?</p>
+<p>Live every day depending totally on the Lord. Your Father knows what you need, and He never misses a day.</p>
+    </div>
+
+    <section class="panel-card mv-card" aria-labelledby="mv-heading">
+      <h2 class="panel-title" id="mv-heading">
+        <span aria-hidden="true">📖</span>
+        <span>MEMORY VERSE</span>
+      </h2>
+      <p class="panel-text">
+        “The eyes of all look expectantly to You, and You give them their food in due season. You open Your hand and satisfy the desire of every living thing.”
+        <span class="mv-ref">(Psalm 145:15–16, NKJV)</span>
+      </p>
+    </section>
+
+    <section class="panel-card prayer-card" aria-labelledby="prayer-heading">
+      <h2 class="panel-title" id="prayer-heading">
+        <span aria-hidden="true">🙏</span>
+        <span>PRAYER</span>
+      </h2>
+      <p class="panel-text">
+        Father, thank You for my daily bread and every provision. I trust You today, and I will trust You again tomorrow. Amen.
+      </p>
+    </section>
+
+    <div class="share-container">
+      <button class="share-btn" id="shareBtn" type="button">
+        <span aria-hidden="true">📤</span>
+        <span id="shareLabel">Share Today’s Devotional</span>
+      </button>
+    </div>
+
+    <nav class="nav-buttons" aria-label="Daily navigation">
+      <a href="day18.html" class="nav-btn">← Previous Day</a>
+      <a href="day20.html" class="nav-btn">Next Day →</a>
+    </nav>
+  </main>
+
+<script>
+  const shareBtn = document.getElementById('shareBtn');
+  const shareLabel = document.getElementById('shareLabel');
+
+  shareBtn.addEventListener('click', async () => {
+    const headingText = document.querySelector('h1').textContent.trim();
+    const shareData = {
+      title: 'Still Waters Devotional',
+      text: `Read today’s devotional: ${headingText}`,
+      url: window.location.href
+    };
+
+    if (navigator.share) {
+      try {
+        await navigator.share(shareData);
+        return;
+      } catch (e) {
+        if (e && e.name === 'AbortError') return;
+      }
+    }
+
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      shareLabel.textContent = 'Link copied ✓';
+      setTimeout(() => {
+        shareLabel.textContent = 'Share Today’s Devotional';
+      }, 2000);
+    } catch (e) {
+      window.prompt('Copy this link to share:', window.location.href);
+    }
+  });
+</script>
+</body>
+</html>

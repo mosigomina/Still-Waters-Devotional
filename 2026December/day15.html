@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>December 15, 2026 — Still Waters Devotional</title>
+  <meta name="description" content="The Open Door of Prayer — Still Waters Daily Devotional" />
+  <meta property="og:title" content="The Open Door of Prayer — Still Waters" />
+  <meta property="og:description" content="“Until now you have asked nothing in My name. Ask, and you will receive, that your joy may be full.” (John 16:24, NKJV)" />
+  <meta property="og:type" content="article" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:            #0d1b2a;
+      --card-bg:       #132235;
+      --gold:          #c9a84c;
+      --gold-lt:       #e8c97a;
+      --cream:         #e8dcc8;
+      --muted:         #8a9bb0;
+      --border:        rgba(201,168,76,0.18);
+
+      --mv-bg:         #120e24;
+      --mv-border:     #2d2250;
+      --prayer-bg:     #0a1f18;
+      --prayer-border: #184836;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--cream);
+      font-family: 'Georgia', serif;
+      line-height: 1.8;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--gold-lt);
+      outline-offset: 3px;
+    }
+
+    /* ─── TOP HEADER ─── */
+    header {
+      background: linear-gradient(160deg, #0a1525 0%, #1a3050 60%, #0d1b2a 100%);
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+      padding: 40px 20px 32px;
+    }
+    .back-link {
+      display: inline-block;
+      color: var(--gold);
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 0.85rem;
+      text-decoration: none;
+      margin-bottom: 16px;
+      transition: opacity 0.2s;
+    }
+    .back-link:hover { opacity: 0.8; }
+    .date-badge {
+      color: var(--gold-lt);
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    header h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      color: var(--gold-lt);
+      font-weight: 400;
+      letter-spacing: 1px;
+    }
+
+    /* ─── MAIN CONTENT ─── */
+    main {
+      max-width: 680px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 40px 20px 60px;
+      flex: 1;
+    }
+
+    /* Scripture Header Box */
+    .scripture-box {
+      background: var(--card-bg);
+      border-left: 3px solid var(--gold);
+      padding: 24px 28px;
+      border-radius: 8px;
+      margin-bottom: 32px;
+      font-style: italic;
+      font-size: 1.08rem;
+      color: var(--cream);
+    }
+
+    /* Body Paragraphs */
+    .content p {
+      margin-bottom: 24px;
+      font-size: 1.1rem;
+      line-height: 1.8;
+      text-align: left;
+    }
+
+    /* Color-Coded Cards */
+    .panel-card {
+      border-radius: 10px;
+      padding: 24px 28px;
+      margin: 28px 0;
+    }
+    .panel-card.mv-card {
+      background: var(--mv-bg);
+      border: 1px solid var(--mv-border);
+    }
+    .panel-card.prayer-card {
+      background: var(--prayer-bg);
+      border: 1px solid var(--prayer-border);
+    }
+    .panel-title {
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+    .mv-card .panel-title { color: #8b72de; }
+    .prayer-card .panel-title { color: #40b585; }
+
+    .panel-text {
+      font-style: italic;
+      font-size: 1.08rem;
+    }
+    .mv-ref {
+      font-style: normal;
+      display: block;
+      margin-top: 6px;
+    }
+
+    /* ─── SHARE BUTTON ─── */
+    .share-container {
+      text-align: center;
+      margin: 40px 0 20px;
+    }
+    .share-btn {
+      background: var(--gold);
+      color: #0a1525;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 25px;
+      font-weight: bold;
+      font-family: 'Georgia', 'Segoe UI', serif;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.15s;
+    }
+    .share-btn:hover {
+      transform: translateY(-2px);
+      background: var(--gold-lt);
+    }
+
+    /* ─── NAVIGATION BUTTONS ─── */
+    .nav-buttons {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      margin-top: 30px;
+      padding-top: 20px;
+    }
+    .nav-btn {
+      background: var(--card-bg);
+      color: var(--gold);
+      border: 1px solid var(--border);
+      padding: 10px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 0.88rem;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .nav-btn:hover {
+      background: #1b3050;
+      border-color: rgba(201,168,76,0.4);
+    }
+    .nav-btn.disabled {
+      opacity: 0.35;
+      pointer-events: none;
+    }
+  </style>
+<script>
+  (function() {
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Africa/Lagos',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit'
+    }).format(new Date()).split('-');
+
+    const currentYear = Number(parts[0]);
+    const currentMonth = Number(parts[1]) - 1; // 11 = December
+    const currentDay = Number(parts[2]);
+
+    const pageYear = 2026;
+    const pageMonth = 11;
+    const pageDay = 15;
+
+    if (
+      currentYear < pageYear ||
+      (currentYear === pageYear && currentMonth < pageMonth) ||
+      (currentYear === pageYear && currentMonth === pageMonth && currentDay < pageDay)
+    ) {
+      alert("This devotional is not available yet. It will unlock on December 15. Redirecting to today's reading.");
+      window.location.href = "../index.html";
+    }
+  })();
+</script>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="back-link">← Back to Calendar</a>
+    <div class="date-badge">DECEMBER 15</div>
+    <h1>The Open Door of Prayer</h1>
+  </header>
+
+  <main>
+    <blockquote class="scripture-box">
+      “Let us therefore come boldly to the throne of grace, that we may obtain mercy and find grace to help in time of need.” (Hebrews 4:16, NKJV)
+    </blockquote>
+
+    <div class="content">
+      <p>Our experience of prayer can make it seem that nothing has changed in how we pray compared with the fathers in the Law and Prophets. God is still the detached One to whom we make supplication, we are His distant supplicants, and our insufficiencies are the basis for our supplication. We need to look at this again.</p>
+<p>In the Gospels, especially John’s, the Lord Jesus urged His disciples never to shrink from praying, insisting that God does not take offence at prayers from His children, and that His name is an anchor (John 16:24). Yet if His Name only slightly opened the door to God, His Sacrifice has removed even the hinges from that door.</p>
+<p>Thanks to this Sacrifice, Christ Jesus, Who is closest to the Father in every way imaginable, has become our High Priest (Hebrews 4:14–16). If before we had to cry aloud for our voices to echo in God’s palace room, now we need only be born again, and our words in prayer go straight from our hearts through our lips to the heart of God.</p>
+<p>This is a privilege never before seen. Who would have thought that God would bind Himself so tightly to His creation? That is exactly what we have now: a relationship with God, and His ears in prayer every hour of the day. For this, God is worthy of our thanksgiving.</p>
+    </div>
+
+    <section class="panel-card mv-card" aria-labelledby="mv-heading">
+      <h2 class="panel-title" id="mv-heading">
+        <span aria-hidden="true">📖</span>
+        <span>MEMORY VERSE</span>
+      </h2>
+      <p class="panel-text">
+        “Until now you have asked nothing in My name. Ask, and you will receive, that your joy may be full.”
+        <span class="mv-ref">(John 16:24, NKJV)</span>
+      </p>
+    </section>
+
+    <section class="panel-card prayer-card" aria-labelledby="prayer-heading">
+      <h2 class="panel-title" id="prayer-heading">
+        <span aria-hidden="true">🙏</span>
+        <span>PRAYER</span>
+      </h2>
+      <p class="panel-text">
+        Father, thank You that through Christ I can come to You boldly at any hour. In Jesus’ name. Amen.
+      </p>
+    </section>
+
+    <div class="share-container">
+      <button class="share-btn" id="shareBtn" type="button">
+        <span aria-hidden="true">📤</span>
+        <span id="shareLabel">Share Today’s Devotional</span>
+      </button>
+    </div>
+
+    <nav class="nav-buttons" aria-label="Daily navigation">
+      <a href="day14.html" class="nav-btn">← Previous Day</a>
+      <a href="day16.html" class="nav-btn">Next Day →</a>
+    </nav>
+  </main>
+
+<script>
+  const shareBtn = document.getElementById('shareBtn');
+  const shareLabel = document.getElementById('shareLabel');
+
+  shareBtn.addEventListener('click', async () => {
+    const headingText = document.querySelector('h1').textContent.trim();
+    const shareData = {
+      title: 'Still Waters Devotional',
+      text: `Read today’s devotional: ${headingText}`,
+      url: window.location.href
+    };
+
+    if (navigator.share) {
+      try {
+        await navigator.share(shareData);
+        return;
+      } catch (e) {
+        if (e && e.name === 'AbortError') return;
+      }
+    }
+
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      shareLabel.textContent = 'Link copied ✓';
+      setTimeout(() => {
+        shareLabel.textContent = 'Share Today’s Devotional';
+      }, 2000);
+    } catch (e) {
+      window.prompt('Copy this link to share:', window.location.href);
+    }
+  });
+</script>
+</body>
+</html>

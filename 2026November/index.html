@@ -4,6 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Still Waters | November 2026 Edition</title>
+  <meta name="description" content="November 2026 Edition — Steadfast to the End. Still Waters Daily Devotional." />
+  <meta property="og:title" content="Still Waters — November 2026 Edition" />
+  <meta property="og:description" content="Steadfast to the End — Still Waters Daily Devotional." />
+  <meta property="og:type" content="website" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -25,9 +29,16 @@
       background: var(--bg);
       color: var(--cream);
       font-family: 'Georgia', serif;
-      min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--gold-lt);
+      outline-offset: 2px;
     }
 
     /* ─── HEADER ─── */
@@ -43,6 +54,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
     }
     .edition-badge {
       display: inline-block;
@@ -124,15 +137,15 @@
       line-height: 1.3;
     }
     .today-feature-btn {
+      display: inline-block;
       background: var(--gold);
       color: #0a1525;
-      border: none;
+      text-decoration: none;
       padding: 12px 32px;
       border-radius: 8px;
       font-family: 'Segoe UI', sans-serif;
       font-size: 0.9rem;
       font-weight: 700;
-      cursor: pointer;
       transition: background 0.2s, transform 0.15s;
       letter-spacing: 0.3px;
     }
@@ -167,7 +180,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 14px 10px 12px;
-      cursor: pointer;
+      text-decoration: none;
       transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
       text-align: center;
       min-height: 90px;
@@ -177,15 +190,11 @@
       justify-content: flex-start;
       gap: 6px;
     }
-    .day-card:hover {
+    a.day-card:hover {
       background: var(--card-hov);
       transform: translateY(-3px);
       box-shadow: 0 8px 24px rgba(201,168,76,0.12);
       border-color: rgba(201,168,76,0.4);
-    }
-    .day-card:focus-visible {
-      outline: 2px solid var(--gold);
-      outline-offset: 2px;
     }
     .day-num {
       font-family: 'Segoe UI', sans-serif;
@@ -203,10 +212,9 @@
 
     /* ─── DATE-AWARE STATES ─── */
     .day-card.locked {
-      opacity: 0.3;
+      opacity: 0.35;
       cursor: not-allowed;
       filter: grayscale(60%);
-      pointer-events: none;
     }
     .day-card.today {
       border-color: var(--gold);
@@ -226,7 +234,7 @@
       padding: 2px 7px;
       border-radius: 6px;
     }
-    .lock-icon { font-size: 0.8rem; opacity: 0.4; margin-top: auto; }
+    .lock-icon { font-size: 0.8rem; opacity: 0.5; margin-top: auto; }
 
     /* ─── FOOTER ─── */
     footer {
@@ -234,18 +242,40 @@
       padding: 32px;
       font-family: 'Segoe UI', sans-serif;
       font-size: 0.78rem;
-      color: #3a4e63;
+      color: #6f8299;
       border-top: 1px solid rgba(255,255,255,0.05);
     }
 
     @media (max-width: 600px) {
       header { padding: 36px 16px 28px; }
-      .calendar-grid { gap: 5px; }
-      .day-card { padding: 10px 6px; min-height: 72px; }
-      .day-num { font-size: 1.1rem; }
-      .day-title { font-size: 0.58rem; }
+      .calendar-header,
+      .cal-empty { display: none; }
+      .calendar-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .day-card {
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-start;
+        text-align: left;
+        min-height: 0;
+        padding: 12px 14px;
+        gap: 12px;
+      }
+      .day-num {
+        font-size: 1.05rem;
+        min-width: 28px;
+        text-align: center;
+      }
+      .day-title {
+        font-size: 0.88rem;
+        color: var(--cream);
+        flex: 1;
+      }
+      .lock-icon { margin-top: 0; }
       .today-feature { padding: 20px 16px; }
-      .today-feature-btn { width: 100%; padding: 12px 16px; }
+      .today-feature-btn { display: block; width: 100%; padding: 12px 16px; }
     }
   </style>
 </head>
@@ -254,9 +284,10 @@
   <header>
     <div class="header-nav">
       <div class="edition-badge">November 2026 Edition</div>
-      <select class="archive-select" onchange="if(this.value) location.href = this.value;">
+      <select class="archive-select" aria-label="Archive menu" onchange="if(this.value) location.href = this.value;">
         <option value="">📁 Archive Menu</option>
         <option value="../index.html">Main Home</option>
+        <option value="../2026December/index.html">December 2026</option>
         <option value="../2026October/index.html">October 2026</option>
         <option value="../2026September/index.html">September 2026</option>
         <option value="../2026August/index.html">August 2026</option>
@@ -273,7 +304,7 @@
     <div id="todayFeature" class="today-feature" style="display:none;">
       <div class="today-feature-label">📅 Today’s Devotional</div>
       <h2 class="today-feature-title" id="todayFeatTitle"></h2>
-      <button class="today-feature-btn" id="todayFeatBtn">Read Today’s Devotional →</button>
+      <a class="today-feature-btn" id="todayFeatBtn" href="#">Read Today’s Devotional →</a>
     </div>
 
     <div class="calendar-header">
@@ -287,9 +318,15 @@
     </div>
 
     <div class="calendar-grid" id="calGrid"></div>
+
+    <noscript>
+      <p style="text-align:center; margin-top:24px; color:#e8dcc8;">
+        JavaScript is disabled. Open <a href="day1.html" style="color:#e8c97a;">Day 1</a> directly to begin reading.
+      </p>
+    </noscript>
   </main>
 
-  <footer>&copy; 2026 Christ Discipleship Place, Lokoja</footer>
+  <footer id="siteFooter">&copy; 2026 Christ Discipleship Place, Lokoja</footer>
 
 <script>
 const novemberData = [
@@ -325,21 +362,31 @@ const novemberData = [
   { "day": 30, "title": "A Thankful Heart" }
 ];
 
-// November 1, 2026 starts on a Sunday (Index 0: Sun=0, Mon=1, Tue=2, Wed=3, Thu=4, Fri=5, Sat=6)
+// November 1, 2026 starts on a Sunday (0 = Sun)
 const startDow = 0;
+const editionYear = 2026;
 const targetMonthIndex = 10; // November
 
-// ─── DATE DETECTION (Africa/Lagos, UTC+1) ───
-const nowLagos = new Date(new Date().toLocaleString('en-US', { timeZone: 'Africa/Lagos' }));
-const year  = nowLagos.getFullYear();
-const month = nowLagos.getMonth();
-const day   = nowLagos.getDate();
+// ─── DATE DETECTION (Africa/Lagos, WAT) ───
+const [yStr, mStr, dStr] = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Africa/Lagos',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit'
+}).format(new Date()).split('-');
+
+const year  = Number(yStr);
+const month = Number(mStr) - 1;
+const day   = Number(dStr);
+
+const footerYear = year > 2026 ? year : 2026;
+document.getElementById('siteFooter').textContent = `\u00A9 ${footerYear} Christ Discipleship Place, Lokoja`;
 
 let unlockedUpTo = 0;
 
-if (year > 2026) {
+if (year > editionYear) {
   unlockedUpTo = novemberData.length;
-} else if (year < 2026) {
+} else if (year < editionYear) {
   unlockedUpTo = 0;
 } else {
   if (month > targetMonthIndex) {
@@ -351,13 +398,14 @@ if (year > 2026) {
   }
 }
 
-// Featured Banner
-if (unlockedUpTo > 0) {
-  const todayData = novemberData[Math.min(unlockedUpTo, novemberData.length) - 1];
-  document.getElementById('todayFeatTitle').textContent = todayData.title;
-  document.getElementById('todayFeatBtn').addEventListener('click', () => {
-    window.location.href = `day${unlockedUpTo}.html`;
-  });
+// Featured Banner (only when viewing the active November 2026 month)
+if (year === editionYear && month === targetMonthIndex && day >= 1) {
+  const featuredDay = Math.min(day, novemberData.length);
+  const todayData = novemberData[featuredDay - 1];
+  const featTitle = document.getElementById('todayFeatTitle');
+  const featBtn = document.getElementById('todayFeatBtn');
+  featTitle.textContent = todayData.title;
+  featBtn.href = `day${featuredDay}.html`;
   document.getElementById('todayFeature').style.display = 'block';
 }
 
@@ -371,26 +419,42 @@ for (let i = 0; i < startDow; i++) {
 }
 
 novemberData.forEach(d => {
-  const isToday  = d.day === unlockedUpTo;
+  const isToday  = (year === editionYear && month === targetMonthIndex && d.day === day);
   const isLocked = d.day > unlockedUpTo;
 
-  const card = document.createElement('div');
+  const card = document.createElement(isLocked ? 'div' : 'a');
   card.className = 'day-card' + (isToday ? ' today' : '') + (isLocked ? ' locked' : '');
 
   if (!isLocked) {
-    card.setAttribute('tabindex', '0');
-    card.setAttribute('role', 'button');
-    card.addEventListener('click', () => {
-      window.location.href = `day${d.day}.html`;
-    });
+    card.href = `day${d.day}.html`;
+  } else {
+    card.setAttribute('aria-disabled', 'true');
   }
 
-  card.innerHTML = `
-    <div class="day-num">${d.day}</div>
-    <div class="day-title">${d.title}</div>
-    ${isToday  ? '<div class="today-badge">Today</div>' : ''}
-    ${isLocked ? '<div class="lock-icon">🔒</div>' : ''}
-  `;
+  const numEl = document.createElement('div');
+  numEl.className = 'day-num';
+  numEl.textContent = String(d.day);
+
+  const titleEl = document.createElement('div');
+  titleEl.className = 'day-title';
+  titleEl.textContent = d.title;
+
+  card.append(numEl, titleEl);
+
+  if (isToday) {
+    const badgeEl = document.createElement('div');
+    badgeEl.className = 'today-badge';
+    badgeEl.textContent = 'Today';
+    card.appendChild(badgeEl);
+  }
+
+  if (isLocked) {
+    const lockEl = document.createElement('div');
+    lockEl.className = 'lock-icon';
+    lockEl.setAttribute('aria-hidden', 'true');
+    lockEl.textContent = '\u{1F512}';
+    card.appendChild(lockEl);
+  }
 
   grid.appendChild(card);
 });
