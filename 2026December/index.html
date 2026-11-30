@@ -284,14 +284,9 @@
   <header>
     <div class="header-nav">
       <div class="edition-badge">December 2026 Edition</div>
-      <select class="archive-select" aria-label="Archive menu" onchange="if(this.value) location.href = this.value;">
+      <select class="archive-select" id="archiveSelect" aria-label="Archive menu">
         <option value="">📁 Archive Menu</option>
         <option value="../index.html">Main Home</option>
-        <option value="../2026November/index.html">November 2026</option>
-        <option value="../2026October/index.html">October 2026</option>
-        <option value="../2026September/index.html">September 2026</option>
-        <option value="../2026August/index.html">August 2026</option>
-        <option value="../2026July/index.html">July 2026</option>
       </select>
     </div>
     <h1>Still Waters</h1>
@@ -363,6 +358,16 @@ const decemberData = [
   { "day": 31, "title": "Entering the New Year with Gratitude" }
 ];
 
+// Editions list for archive filtering (month is 0-indexed: 6 = July ... 11 = December)
+const archiveEditions = [
+  { year: 2026, month: 6,  label: "July 2026",      folder: "2026July" },
+  { year: 2026, month: 7,  label: "August 2026",    folder: "2026August" },
+  { year: 2026, month: 8,  label: "September 2026", folder: "2026September" },
+  { year: 2026, month: 9,  label: "October 2026",   folder: "2026October" },
+  { year: 2026, month: 10, label: "November 2026",  folder: "2026November" },
+  { year: 2026, month: 11, label: "December 2026",  folder: "2026December" }
+];
+
 // December 1, 2026 starts on a Tuesday (0 = Sun, 1 = Mon, 2 = Tue)
 const startDow = 2;
 const editionYear = 2026;
@@ -382,6 +387,27 @@ const day   = Number(dStr);
 
 const footerYear = year > 2026 ? year : 2026;
 document.getElementById('siteFooter').textContent = `\u00A9 ${footerYear} Christ Discipleship Place, Lokoja`;
+
+function monthKey(y, m) {
+  return y * 12 + m;
+}
+
+const currentKey = monthKey(year, month);
+
+// Populate archive dropdown with started editions only (newest first)
+const archiveSelect = document.getElementById('archiveSelect');
+const startedArchive = archiveEditions.filter(ed => currentKey >= monthKey(ed.year, ed.month));
+[...startedArchive].reverse().forEach(ed => {
+  const opt = document.createElement('option');
+  opt.value = `../${ed.folder}/index.html`;
+  opt.textContent = ed.label;
+  archiveSelect.appendChild(opt);
+});
+archiveSelect.addEventListener('change', function () {
+  if (this.value) {
+    window.location.href = this.value;
+  }
+});
 
 let unlockedUpTo = 0;
 

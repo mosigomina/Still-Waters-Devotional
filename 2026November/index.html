@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Still Waters | December 2026 Edition</title>
-  <meta name="description" content="December 2026 Edition — A Heart of Gratitude. Still Waters Daily Devotional." />
-  <meta property="og:title" content="Still Waters — December 2026 Edition" />
-  <meta property="og:description" content="A Heart of Gratitude — Still Waters Daily Devotional." />
+  <title>Still Waters | November 2026 Edition</title>
+  <meta name="description" content="November 2026 Edition — Steadfast to the End. Still Waters Daily Devotional." />
+  <meta property="og:title" content="Still Waters — November 2026 Edition" />
+  <meta property="og:description" content="Steadfast to the End — Still Waters Daily Devotional." />
   <meta property="og:type" content="website" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -283,14 +283,14 @@
 
   <header>
     <div class="header-nav">
-      <div class="edition-badge">December 2026 Edition</div>
+      <div class="edition-badge">November 2026 Edition</div>
       <select class="archive-select" id="archiveSelect" aria-label="Archive menu">
         <option value="">📁 Archive Menu</option>
         <option value="../index.html">Main Home</option>
       </select>
     </div>
     <h1>Still Waters</h1>
-    <p class="header-theme">A Heart of Gratitude</p>
+    <p class="header-theme">Steadfast to the End</p>
   </header>
 
   <main>
@@ -324,54 +324,53 @@
   <footer id="siteFooter">&copy; 2026 Christ Discipleship Place, Lokoja</footer>
 
 <script>
-const decemberData = [
-  { "day": 1, "title": "It Begins with God" },
-  { "day": 2, "title": "The Command to Give Thanks" },
-  { "day": 3, "title": "The Ungrateful Nine" },
-  { "day": 4, "title": "The Root of Ingratitude" },
-  { "day": 5, "title": "He Is Good" },
-  { "day": 6, "title": "New Every Morning" },
-  { "day": 7, "title": "Mercy and Patience" },
-  { "day": 8, "title": "His Abiding Presence" },
-  { "day": 9, "title": "The Power of the Gospel" },
-  { "day": 10, "title": "The Unspeakable Gift" },
-  { "day": 11, "title": "Redeemed and Forgiven" },
-  { "day": 12, "title": "The Word That Still Speaks" },
-  { "day": 13, "title": "The Spirit Within Us" },
-  { "day": 14, "title": "Adopted into the Family" },
-  { "day": 15, "title": "The Open Door of Prayer" },
-  { "day": 16, "title": "The Hope of Glory" },
-  { "day": 17, "title": "The Gift of Life and Breath" },
-  { "day": 18, "title": "The Gift of Health" },
-  { "day": 19, "title": "Daily Bread" },
-  { "day": 20, "title": "Strength to Work" },
-  { "day": 21, "title": "Family and Home" },
-  { "day": 22, "title": "The Brethren" },
-  { "day": 23, "title": "Leaders and Nation" },
-  { "day": 24, "title": "When Prayers Are Answered" },
-  { "day": 25, "title": "When Prayers Go Unanswered" },
-  { "day": 26, "title": "Midnight Songs" },
-  { "day": 27, "title": "When the Fig Tree Fails" },
-  { "day": 28, "title": "Thankful for the Trials" },
-  { "day": 29, "title": "The Sacrifice of Thanksgiving" },
-  { "day": 30, "title": "Thus Far the Lord Has Helped Us" },
-  { "day": 31, "title": "Entering the New Year with Gratitude" }
+const novemberData = [
+  { "day": 1, "title": "What Do You Believe?" },
+  { "day": 2, "title": "Take Heed" },
+  { "day": 3, "title": "The Lens of the Word" },
+  { "day": 4, "title": "Cleanse Yourself" },
+  { "day": 5, "title": "Back to the Drawing Board" },
+  { "day": 6, "title": "Guard Your Love Life" },
+  { "day": 7, "title": "The Adjusting Heart" },
+  { "day": 8, "title": "The Blessedness of Obscurity" },
+  { "day": 9, "title": "The Collaborative Will" },
+  { "day": 10, "title": "What God Wants" },
+  { "day": 11, "title": "The Path of Life" },
+  { "day": 12, "title": "Be an Imitator" },
+  { "day": 13, "title": "Forgiving Ignorance" },
+  { "day": 14, "title": "Standing to Run" },
+  { "day": 15, "title": "The Track Event" },
+  { "day": 16, "title": "Sowing to the Spirit" },
+  { "day": 17, "title": "Watch and Pray" },
+  { "day": 18, "title": "The Might of Presence" },
+  { "day": 19, "title": "Finding Grace in Times of Need" },
+  { "day": 20, "title": "Godly Counsel" },
+  { "day": 21, "title": "Recount the Promises" },
+  { "day": 22, "title": "Press On" },
+  { "day": 23, "title": "The Finisher’s Grace" },
+  { "day": 24, "title": "Set Your Affection Above" },
+  { "day": 25, "title": "Have an Eternal View" },
+  { "day": 26, "title": "The End of the Wicked" },
+  { "day": 27, "title": "The End That Glorifies God" },
+  { "day": 28, "title": "Eternity" },
+  { "day": 29, "title": "The Beginning of the End" },
+  { "day": 30, "title": "A Thankful Heart" }
 ];
 
 // Editions list for archive filtering (month is 0-indexed: 6 = July ... 11 = December)
 const archiveEditions = [
-  { year: 2026, month: 6,  label: "July 2026",      folder: "2026July" },
-  { year: 2026, month: 7,  label: "August 2026",    folder: "2026August" },
-  { year: 2026, month: 8,  label: "September 2026", folder: "2026September" },
-  { year: 2026, month: 9,  label: "October 2026",   folder: "2026October" },
-  { year: 2026, month: 10, label: "November 2026",  folder: "2026November" },
-  { year: 2026, month: 11, label: "December 2026",  folder: "2026December" }
+  { year: 2026, month: 6,  label: "July 2026",     folder: "2026July" },
+  { year: 2026, month: 7,  label: "August 2026",   folder: "2026August" },
+  { year: 2026, month: 8,  label: "September 2026",folder: "2026September" },
+  { year: 2026, month: 9,  label: "October 2026",  folder: "2026October" },
+  { year: 2026, month: 10, label: "November 2026", folder: "2026November" },
+  { year: 2026, month: 11, label: "December 2026", folder: "2026December" }
 ];
 
-// December 1, 2026 starts on a Tuesday (0 = Sun, 1 = Mon, 2 = Tue)
-const startDow = 2;
+// November 1, 2026 starts on a Sunday (0 = Sun)
+const startDow = 0;
 const editionYear = 2026;
-const targetMonthIndex = 11; // December
+const targetMonthIndex = 10; // November
 
 // ─── DATE DETECTION (Africa/Lagos, WAT) ───
 const [yStr, mStr, dStr] = new Intl.DateTimeFormat('en-CA', {
@@ -412,12 +411,12 @@ archiveSelect.addEventListener('change', function () {
 let unlockedUpTo = 0;
 
 if (year > editionYear) {
-  unlockedUpTo = decemberData.length;
+  unlockedUpTo = novemberData.length;
 } else if (year < editionYear) {
   unlockedUpTo = 0;
 } else {
   if (month > targetMonthIndex) {
-    unlockedUpTo = decemberData.length;
+    unlockedUpTo = novemberData.length;
   } else if (month === targetMonthIndex) {
     unlockedUpTo = day;
   } else {
@@ -425,10 +424,10 @@ if (year > editionYear) {
   }
 }
 
-// Featured Banner (only when viewing the active December 2026 month)
+// Featured Banner (only when viewing the active November 2026 month)
 if (year === editionYear && month === targetMonthIndex && day >= 1) {
-  const featuredDay = Math.min(day, decemberData.length);
-  const todayData = decemberData[featuredDay - 1];
+  const featuredDay = Math.min(day, novemberData.length);
+  const todayData = novemberData[featuredDay - 1];
   const featTitle = document.getElementById('todayFeatTitle');
   const featBtn = document.getElementById('todayFeatBtn');
   featTitle.textContent = todayData.title;
@@ -445,7 +444,7 @@ for (let i = 0; i < startDow; i++) {
   grid.appendChild(empty);
 }
 
-decemberData.forEach(d => {
+novemberData.forEach(d => {
   const isToday  = (year === editionYear && month === targetMonthIndex && d.day === day);
   const isLocked = d.day > unlockedUpTo;
 
