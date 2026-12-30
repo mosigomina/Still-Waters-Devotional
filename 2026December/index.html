@@ -313,67 +313,14 @@
     </div>
 
     <div class="calendar-grid" id="calGrid"></div>
-
-    <noscript>
-      <p style="text-align:center; margin-top:24px; color:#e8dcc8;">
-        JavaScript is disabled. Open <a href="day1.html" style="color:#e8c97a;">Day 1</a> directly to begin reading.
-      </p>
-    </noscript>
   </main>
 
   <footer id="siteFooter">&copy; 2026 Christ Discipleship Place, Lokoja</footer>
 
 <script>
-const decemberData = [
-  { "day": 1, "title": "It Begins with God" },
-  { "day": 2, "title": "The Command to Give Thanks" },
-  { "day": 3, "title": "The Ungrateful Nine" },
-  { "day": 4, "title": "The Root of Ingratitude" },
-  { "day": 5, "title": "He Is Good" },
-  { "day": 6, "title": "New Every Morning" },
-  { "day": 7, "title": "Mercy and Patience" },
-  { "day": 8, "title": "His Abiding Presence" },
-  { "day": 9, "title": "The Power of the Gospel" },
-  { "day": 10, "title": "The Unspeakable Gift" },
-  { "day": 11, "title": "Redeemed and Forgiven" },
-  { "day": 12, "title": "The Word That Still Speaks" },
-  { "day": 13, "title": "The Spirit Within Us" },
-  { "day": 14, "title": "Adopted into the Family" },
-  { "day": 15, "title": "The Open Door of Prayer" },
-  { "day": 16, "title": "The Hope of Glory" },
-  { "day": 17, "title": "The Gift of Life and Breath" },
-  { "day": 18, "title": "The Gift of Health" },
-  { "day": 19, "title": "Daily Bread" },
-  { "day": 20, "title": "Strength to Work" },
-  { "day": 21, "title": "Family and Home" },
-  { "day": 22, "title": "The Brethren" },
-  { "day": 23, "title": "Leaders and Nation" },
-  { "day": 24, "title": "When Prayers Are Answered" },
-  { "day": 25, "title": "When Prayers Go Unanswered" },
-  { "day": 26, "title": "Midnight Songs" },
-  { "day": 27, "title": "When the Fig Tree Fails" },
-  { "day": 28, "title": "Thankful for the Trials" },
-  { "day": 29, "title": "The Sacrifice of Thanksgiving" },
-  { "day": 30, "title": "Thus Far the Lord Has Helped Us" },
-  { "day": 31, "title": "Entering the New Year with Gratitude" }
-];
-
-// Editions list for archive filtering (month is 0-indexed: 6 = July ... 11 = December)
-const archiveEditions = [
-  { year: 2026, month: 6,  label: "July 2026",      folder: "2026July" },
-  { year: 2026, month: 7,  label: "August 2026",    folder: "2026August" },
-  { year: 2026, month: 8,  label: "September 2026", folder: "2026September" },
-  { year: 2026, month: 9,  label: "October 2026",   folder: "2026October" },
-  { year: 2026, month: 10, label: "November 2026",  folder: "2026November" },
-  { year: 2026, month: 11, label: "December 2026",  folder: "2026December" }
-];
-
-// December 1, 2026 starts on a Tuesday (0 = Sun, 1 = Mon, 2 = Tue)
-const startDow = 2;
 const editionYear = 2026;
 const targetMonthIndex = 11; // December
 
-// ─── DATE DETECTION (Africa/Lagos, WAT) ───
 const [yStr, mStr, dStr] = new Intl.DateTimeFormat('en-CA', {
   timeZone: 'Africa/Lagos',
   year: 'numeric',
@@ -393,98 +340,93 @@ function monthKey(y, m) {
 }
 
 const currentKey = monthKey(year, month);
-
-// Populate archive dropdown with started editions only (newest first)
 const archiveSelect = document.getElementById('archiveSelect');
-const startedArchive = archiveEditions.filter(ed => currentKey >= monthKey(ed.year, ed.month));
-[...startedArchive].reverse().forEach(ed => {
-  const opt = document.createElement('option');
-  opt.value = `../${ed.folder}/index.html`;
-  opt.textContent = ed.label;
-  archiveSelect.appendChild(opt);
-});
 archiveSelect.addEventListener('change', function () {
-  if (this.value) {
-    window.location.href = this.value;
-  }
+  if (this.value) window.location.href = this.value;
 });
 
-let unlockedUpTo = 0;
+fetch('../editions.json')
+  .then(res => {
+    if (!res.ok) throw new Error('Could not load editions.json');
+    return res.json();
+  })
+  .then(editions => {
+    const startedArchive = editions.filter(ed => currentKey >= monthKey(ed.year, ed.month));
+    [...startedArchive].reverse().forEach(ed => {
+      const opt = document.createElement('option');
+      opt.value = `../${ed.folder}/index.html`;
+      opt.textContent = ed.label;
+      archiveSelect.appendChild(opt);
+    });
 
-if (year > editionYear) {
-  unlockedUpTo = decemberData.length;
-} else if (year < editionYear) {
-  unlockedUpTo = 0;
-} else {
-  if (month > targetMonthIndex) {
-    unlockedUpTo = decemberData.length;
-  } else if (month === targetMonthIndex) {
-    unlockedUpTo = day;
-  } else {
-    unlockedUpTo = 0;
-  }
-}
+    const currentEdition = editions.find(ed => ed.year === editionYear && ed.month === targetMonthIndex);
+    if (!currentEdition) return;
 
-// Featured Banner (only when viewing the active December 2026 month)
-if (year === editionYear && month === targetMonthIndex && day >= 1) {
-  const featuredDay = Math.min(day, decemberData.length);
-  const todayData = decemberData[featuredDay - 1];
-  const featTitle = document.getElementById('todayFeatTitle');
-  const featBtn = document.getElementById('todayFeatBtn');
-  featTitle.textContent = todayData.title;
-  featBtn.href = `day${featuredDay}.html`;
-  document.getElementById('todayFeature').style.display = 'block';
-}
+    const monthData = currentEdition.data;
+    const startDow = new Date(editionYear, targetMonthIndex, 1).getDay();
 
-// ─── BUILD CALENDAR GRID ───
-const grid = document.getElementById('calGrid');
+    let unlockedUpTo = 0;
+    const editionKey = monthKey(editionYear, targetMonthIndex);
+    if (currentKey > editionKey) {
+      unlockedUpTo = monthData.length;
+    } else if (currentKey === editionKey) {
+      unlockedUpTo = day;
+    }
 
-for (let i = 0; i < startDow; i++) {
-  const empty = document.createElement('div');
-  empty.className = 'cal-empty';
-  grid.appendChild(empty);
-}
+    if (year === editionYear && month === targetMonthIndex && day >= 1) {
+      const featuredDay = Math.min(day, monthData.length);
+      document.getElementById('todayFeatTitle').textContent = monthData[featuredDay - 1].title;
+      document.getElementById('todayFeatBtn').href = `day${featuredDay}.html`;
+      document.getElementById('todayFeature').style.display = 'block';
+    }
 
-decemberData.forEach(d => {
-  const isToday  = (year === editionYear && month === targetMonthIndex && d.day === day);
-  const isLocked = d.day > unlockedUpTo;
+    const grid = document.getElementById('calGrid');
+    for (let i = 0; i < startDow; i++) {
+      const empty = document.createElement('div');
+      empty.className = 'cal-empty';
+      grid.appendChild(empty);
+    }
 
-  const card = document.createElement(isLocked ? 'div' : 'a');
-  card.className = 'day-card' + (isToday ? ' today' : '') + (isLocked ? ' locked' : '');
+    monthData.forEach(d => {
+      const isToday  = (year === editionYear && month === targetMonthIndex && d.day === day);
+      const isLocked = d.day > unlockedUpTo;
 
-  if (!isLocked) {
-    card.href = `day${d.day}.html`;
-  } else {
-    card.setAttribute('aria-disabled', 'true');
-  }
+      const card = document.createElement(isLocked ? 'div' : 'a');
+      card.className = 'day-card' + (isToday ? ' today' : '') + (isLocked ? ' locked' : '');
+      if (!isLocked) {
+        card.href = `day${d.day}.html`;
+      } else {
+        card.setAttribute('aria-disabled', 'true');
+      }
 
-  const numEl = document.createElement('div');
-  numEl.className = 'day-num';
-  numEl.textContent = String(d.day);
+      const numEl = document.createElement('div');
+      numEl.className = 'day-num';
+      numEl.textContent = String(d.day);
 
-  const titleEl = document.createElement('div');
-  titleEl.className = 'day-title';
-  titleEl.textContent = d.title;
+      const titleEl = document.createElement('div');
+      titleEl.className = 'day-title';
+      titleEl.textContent = d.title;
 
-  card.append(numEl, titleEl);
+      card.append(numEl, titleEl);
 
-  if (isToday) {
-    const badgeEl = document.createElement('div');
-    badgeEl.className = 'today-badge';
-    badgeEl.textContent = 'Today';
-    card.appendChild(badgeEl);
-  }
+      if (isToday) {
+        const badgeEl = document.createElement('div');
+        badgeEl.className = 'today-badge';
+        badgeEl.textContent = 'Today';
+        card.appendChild(badgeEl);
+      }
 
-  if (isLocked) {
-    const lockEl = document.createElement('div');
-    lockEl.className = 'lock-icon';
-    lockEl.setAttribute('aria-hidden', 'true');
-    lockEl.textContent = '\u{1F512}';
-    card.appendChild(lockEl);
-  }
+      if (isLocked) {
+        const lockEl = document.createElement('div');
+        lockEl.className = 'lock-icon';
+        lockEl.setAttribute('aria-hidden', 'true');
+        lockEl.textContent = '\u{1F512}';
+        card.appendChild(lockEl);
+      }
 
-  grid.appendChild(card);
-});
+      grid.appendChild(card);
+    });
+  });
 </script>
 </body>
 </html>

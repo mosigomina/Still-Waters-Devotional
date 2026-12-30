@@ -324,57 +324,9 @@
   <footer id="siteFooter">&copy; 2027 Christ Discipleship Place, Lokoja</footer>
 
 <script>
-const januaryData = [
-  { "day": 1, "title": "Stepping Onto the Straight Path" },
-  { "day": 2, "title": "An Honest Inventory" },
-  { "day": 3, "title": "Weightless" },
-  { "day": 4, "title": "Guard Your Heart and Your Mouth" },
-  { "day": 5, "title": "Keep Your Eyes Straight Ahead" },
-  { "day": 6, "title": "Leave Yesterday Behind" },
-  { "day": 7, "title": "Prepare Your Ways Before the Lord" },
-  { "day": 8, "title": "Hold Your Strength Humbly Before God" },
-  { "day": 9, "title": "Settle Your Resolve Early" },
-  { "day": 10, "title": "Seek Direction Before You Act" },
-  { "day": 11, "title": "Fix Your Daily Appointment with God" },
-  { "day": 12, "title": "Stay Close to God’s People" },
-  { "day": 13, "title": "Everything Under God’s Direction" },
-  { "day": 14, "title": "Draw Strength From God" },
-  { "day": 15, "title": "Serving in Babylon Without Becoming Babylonian" },
-  { "day": 16, "title": "Learn to Recognise Defilement" },
-  { "day": 17, "title": "Decide Before the Test Arrives" },
-  { "day": 18, "title": "Guard What Feeds Your Mind" },
-  { "day": 19, "title": "Turn Down the Tempting Perk" },
-  { "day": 20, "title": "Hold Your Conviction with Grace" },
-  { "day": 21, "title": "Leave the Outcome with God" },
-  { "day": 22, "title": "Stand Firm When Others Compromise" },
-  { "day": 23, "title": "Stay Faithful" },
-  { "day": 24, "title": "Even Without the Excitement, Keep Going" },
-  { "day": 25, "title": "When You Fall, Get Up Quickly" },
-  { "day": 26, "title": "How to Get on People’s Nerves and Please God" },
-  { "day": 27, "title": "Trust God to Build You Through Pressure" },
-  { "day": 28, "title": "Stay" },
-  { "day": 29, "title": "Set a Monthly Checkpoint" },
-  { "day": 30, "title": "Walk With Someone Who Will Ask" },
-  { "day": 31, "title": "Step Forward Into the Year Under God’s Keeping" }
-];
-
-// Editions list for archive filtering (month is 0-indexed: 0 = January ... 11 = December)
-const archiveEditions = [
-  { year: 2026, month: 6,  label: "July 2026",      folder: "2026July" },
-  { year: 2026, month: 7,  label: "August 2026",    folder: "2026August" },
-  { year: 2026, month: 8,  label: "September 2026", folder: "2026September" },
-  { year: 2026, month: 9,  label: "October 2026",   folder: "2026October" },
-  { year: 2026, month: 10, label: "November 2026",  folder: "2026November" },
-  { year: 2026, month: 11, label: "December 2026",  folder: "2026December" },
-  { year: 2027, month: 0,  label: "January 2027",   folder: "2027January" }
-];
-
-// January 1, 2027 starts on a Friday (0 = Sun, 1 = Mon, 2 = Tue, 3 = Wed, 4 = Thu, 5 = Fri)
-const startDow = 5;
 const editionYear = 2027;
 const targetMonthIndex = 0; // January
 
-// ─── DATE DETECTION (Africa/Lagos, WAT) ───
 const [yStr, mStr, dStr] = new Intl.DateTimeFormat('en-CA', {
   timeZone: 'Africa/Lagos',
   year: 'numeric',
@@ -394,98 +346,93 @@ function monthKey(y, m) {
 }
 
 const currentKey = monthKey(year, month);
-
-// Populate archive dropdown with started editions only (newest first)
 const archiveSelect = document.getElementById('archiveSelect');
-const startedArchive = archiveEditions.filter(ed => currentKey >= monthKey(ed.year, ed.month));
-[...startedArchive].reverse().forEach(ed => {
-  const opt = document.createElement('option');
-  opt.value = `../${ed.folder}/index.html`;
-  opt.textContent = ed.label;
-  archiveSelect.appendChild(opt);
-});
 archiveSelect.addEventListener('change', function () {
-  if (this.value) {
-    window.location.href = this.value;
-  }
+  if (this.value) window.location.href = this.value;
 });
 
-let unlockedUpTo = 0;
+fetch('../editions.json')
+  .then(res => {
+    if (!res.ok) throw new Error('Could not load editions.json');
+    return res.json();
+  })
+  .then(editions => {
+    const startedArchive = editions.filter(ed => currentKey >= monthKey(ed.year, ed.month));
+    [...startedArchive].reverse().forEach(ed => {
+      const opt = document.createElement('option');
+      opt.value = `../${ed.folder}/index.html`;
+      opt.textContent = ed.label;
+      archiveSelect.appendChild(opt);
+    });
 
-if (year > editionYear) {
-  unlockedUpTo = januaryData.length;
-} else if (year < editionYear) {
-  unlockedUpTo = 0;
-} else {
-  if (month > targetMonthIndex) {
-    unlockedUpTo = januaryData.length;
-  } else if (month === targetMonthIndex) {
-    unlockedUpTo = day;
-  } else {
-    unlockedUpTo = 0;
-  }
-}
+    const currentEdition = editions.find(ed => ed.year === editionYear && ed.month === targetMonthIndex);
+    if (!currentEdition) return;
 
-// Featured Banner (only when viewing the active January 2027 month)
-if (year === editionYear && month === targetMonthIndex && day >= 1) {
-  const featuredDay = Math.min(day, januaryData.length);
-  const todayData = januaryData[featuredDay - 1];
-  const featTitle = document.getElementById('todayFeatTitle');
-  const featBtn = document.getElementById('todayFeatBtn');
-  featTitle.textContent = todayData.title;
-  featBtn.href = `day${featuredDay}.html`;
-  document.getElementById('todayFeature').style.display = 'block';
-}
+    const monthData = currentEdition.data;
+    const startDow = new Date(editionYear, targetMonthIndex, 1).getDay();
 
-// ─── BUILD CALENDAR GRID ───
-const grid = document.getElementById('calGrid');
+    let unlockedUpTo = 0;
+    const editionKey = monthKey(editionYear, targetMonthIndex);
+    if (currentKey > editionKey) {
+      unlockedUpTo = monthData.length;
+    } else if (currentKey === editionKey) {
+      unlockedUpTo = day;
+    }
 
-for (let i = 0; i < startDow; i++) {
-  const empty = document.createElement('div');
-  empty.className = 'cal-empty';
-  grid.appendChild(empty);
-}
+    if (year === editionYear && month === targetMonthIndex && day >= 1) {
+      const featuredDay = Math.min(day, monthData.length);
+      document.getElementById('todayFeatTitle').textContent = monthData[featuredDay - 1].title;
+      document.getElementById('todayFeatBtn').href = `day${featuredDay}.html`;
+      document.getElementById('todayFeature').style.display = 'block';
+    }
 
-januaryData.forEach(d => {
-  const isToday  = (year === editionYear && month === targetMonthIndex && d.day === day);
-  const isLocked = d.day > unlockedUpTo;
+    const grid = document.getElementById('calGrid');
+    for (let i = 0; i < startDow; i++) {
+      const empty = document.createElement('div');
+      empty.className = 'cal-empty';
+      grid.appendChild(empty);
+    }
 
-  const card = document.createElement(isLocked ? 'div' : 'a');
-  card.className = 'day-card' + (isToday ? ' today' : '') + (isLocked ? ' locked' : '');
+    monthData.forEach(d => {
+      const isToday  = (year === editionYear && month === targetMonthIndex && d.day === day);
+      const isLocked = d.day > unlockedUpTo;
 
-  if (!isLocked) {
-    card.href = `day${d.day}.html`;
-  } else {
-    card.setAttribute('aria-disabled', 'true');
-  }
+      const card = document.createElement(isLocked ? 'div' : 'a');
+      card.className = 'day-card' + (isToday ? ' today' : '') + (isLocked ? ' locked' : '');
+      if (!isLocked) {
+        card.href = `day${d.day}.html`;
+      } else {
+        card.setAttribute('aria-disabled', 'true');
+      }
 
-  const numEl = document.createElement('div');
-  numEl.className = 'day-num';
-  numEl.textContent = String(d.day);
+      const numEl = document.createElement('div');
+      numEl.className = 'day-num';
+      numEl.textContent = String(d.day);
 
-  const titleEl = document.createElement('div');
-  titleEl.className = 'day-title';
-  titleEl.textContent = d.title;
+      const titleEl = document.createElement('div');
+      titleEl.className = 'day-title';
+      titleEl.textContent = d.title;
 
-  card.append(numEl, titleEl);
+      card.append(numEl, titleEl);
 
-  if (isToday) {
-    const badgeEl = document.createElement('div');
-    badgeEl.className = 'today-badge';
-    badgeEl.textContent = 'Today';
-    card.appendChild(badgeEl);
-  }
+      if (isToday) {
+        const badgeEl = document.createElement('div');
+        badgeEl.className = 'today-badge';
+        badgeEl.textContent = 'Today';
+        card.appendChild(badgeEl);
+      }
 
-  if (isLocked) {
-    const lockEl = document.createElement('div');
-    lockEl.className = 'lock-icon';
-    lockEl.setAttribute('aria-hidden', 'true');
-    lockEl.textContent = '\u{1F512}';
-    card.appendChild(lockEl);
-  }
+      if (isLocked) {
+        const lockEl = document.createElement('div');
+        lockEl.className = 'lock-icon';
+        lockEl.setAttribute('aria-hidden', 'true');
+        lockEl.textContent = '\u{1F512}';
+        card.appendChild(lockEl);
+      }
 
-  grid.appendChild(card);
-});
+      grid.appendChild(card);
+    });
+  });
 </script>
 </body>
 </html>

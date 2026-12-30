@@ -3,7 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Still Waters | August 2026 — The Greatness of God</title>
+  <title>Still Waters | August 2026 Edition</title>
+  <meta name="description" content="August 2026 Edition — The Greatness of God. Still Waters Daily Devotional." />
+  <meta property="og:title" content="Still Waters — August 2026 Edition" />
+  <meta property="og:description" content="The Greatness of God — Still Waters Daily Devotional." />
+  <meta property="og:type" content="website" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -25,12 +29,19 @@
       background: var(--bg);
       color: var(--cream);
       font-family: 'Georgia', serif;
-      min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
     }
 
-    /* ─── HEADER & ARCHIVE NAV ─── */
+    a:focus-visible,
+    button:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--gold-lt);
+      outline-offset: 2px;
+    }
+
+    /* ─── HEADER ─── */
     header {
       background: linear-gradient(160deg, #0a1525 0%, #1a3050 60%, #0d1b2a 100%);
       border-bottom: 1px solid var(--border);
@@ -43,6 +54,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
     }
     .edition-badge {
       display: inline-block;
@@ -81,7 +94,7 @@
       opacity: 0.85;
     }
 
-    /* ─── MAIN ─── */
+    /* ─── MAIN CONTENT ─── */
     main {
       max-width: 800px;
       width: 100%;
@@ -98,6 +111,45 @@
       color: var(--muted);
       margin-bottom: 32px;
     }
+
+    /* ─── TODAY FEATURE BANNER ─── */
+    .today-feature {
+      background: linear-gradient(135deg, rgba(201,168,76,0.1) 0%, rgba(201,168,76,0.03) 100%);
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 14px;
+      padding: 30px 36px;
+      margin-bottom: 44px;
+      text-align: center;
+    }
+    .today-feature-label {
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+    .today-feature-title {
+      font-size: clamp(1.1rem, 3vw, 1.55rem);
+      color: var(--cream);
+      font-weight: 400;
+      margin-bottom: 16px;
+      line-height: 1.3;
+    }
+    .today-feature-btn {
+      display: inline-block;
+      background: var(--gold);
+      color: #0a1525;
+      text-decoration: none;
+      padding: 12px 32px;
+      border-radius: 8px;
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: background 0.2s, transform 0.15s;
+      letter-spacing: 0.3px;
+    }
+    .today-feature-btn:hover { background: var(--gold-lt); transform: translateY(-2px); }
 
     /* ─── CALENDAR GRID ─── */
     .calendar-header {
@@ -128,7 +180,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 14px 10px 12px;
-      cursor: pointer;
+      text-decoration: none;
       transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
       text-align: center;
       min-height: 90px;
@@ -138,15 +190,11 @@
       justify-content: flex-start;
       gap: 6px;
     }
-    .day-card:hover {
+    a.day-card:hover {
       background: var(--card-hov);
       transform: translateY(-3px);
       box-shadow: 0 8px 24px rgba(201,168,76,0.12);
       border-color: rgba(201,168,76,0.4);
-    }
-    .day-card:focus-visible {
-      outline: 2px solid var(--gold);
-      outline-offset: 2px;
     }
     .day-num {
       font-family: 'Segoe UI', sans-serif;
@@ -164,10 +212,9 @@
 
     /* ─── DATE-AWARE STATES ─── */
     .day-card.locked {
-      opacity: 0.3;
+      opacity: 0.35;
       cursor: not-allowed;
       filter: grayscale(60%);
-      pointer-events: none;
     }
     .day-card.today {
       border-color: var(--gold);
@@ -187,58 +234,7 @@
       padding: 2px 7px;
       border-radius: 6px;
     }
-    .lock-icon { font-size: 0.8rem; opacity: 0.4; margin-top: auto; }
-
-    /* ─── TODAY FEATURE BANNER ─── */
-    .today-feature {
-      background: linear-gradient(135deg, rgba(201,168,76,0.1) 0%, rgba(201,168,76,0.03) 100%);
-      border: 1px solid rgba(201,168,76,0.3);
-      border-radius: 14px;
-      padding: 30px 36px;
-      margin-bottom: 44px;
-      text-align: center;
-    }
-    .today-feature-label {
-      font-family: 'Segoe UI', sans-serif;
-      font-size: 0.72rem;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 12px;
-    }
-    .today-feature-title {
-      font-size: clamp(1.1rem, 3vw, 1.55rem);
-      color: var(--cream);
-      font-weight: 400;
-      margin-bottom: 16px;
-      line-height: 1.3;
-    }
-    .today-feature-btn {
-      background: var(--gold);
-      color: #0a1525;
-      border: none;
-      padding: 12px 32px;
-      border-radius: 8px;
-      font-family: 'Segoe UI', sans-serif;
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.2s, transform 0.15s;
-      letter-spacing: 0.3px;
-    }
-    .today-feature-btn:hover { background: var(--gold-lt); transform: translateY(-2px); }
-    .feature-notice {
-      font-family: 'Segoe UI', sans-serif;
-      font-size: 0.95rem;
-      color: var(--muted);
-      text-align: center;
-      padding: 24px 32px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      margin-bottom: 40px;
-      line-height: 1.7;
-    }
-    .feature-notice strong { color: var(--gold-lt); }
+    .lock-icon { font-size: 0.8rem; opacity: 0.5; margin-top: auto; }
 
     /* ─── FOOTER ─── */
     footer {
@@ -246,25 +242,40 @@
       padding: 32px;
       font-family: 'Segoe UI', sans-serif;
       font-size: 0.78rem;
-      color: #3a4e63;
+      color: #6f8299;
       border-top: 1px solid rgba(255,255,255,0.05);
     }
 
-    /* ─── RESPONSIVE ─── */
     @media (max-width: 600px) {
       header { padding: 36px 16px 28px; }
-      .calendar-grid { gap: 5px; }
-      .day-card { padding: 10px 6px; min-height: 72px; }
-      .day-num { font-size: 1.1rem; }
-      .day-title { font-size: 0.58rem; }
+      .calendar-header,
+      .cal-empty { display: none; }
+      .calendar-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .day-card {
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-start;
+        text-align: left;
+        min-height: 0;
+        padding: 12px 14px;
+        gap: 12px;
+      }
+      .day-num {
+        font-size: 1.05rem;
+        min-width: 28px;
+        text-align: center;
+      }
+      .day-title {
+        font-size: 0.88rem;
+        color: var(--cream);
+        flex: 1;
+      }
+      .lock-icon { margin-top: 0; }
       .today-feature { padding: 20px 16px; }
-      .today-feature-btn { width: 100%; padding: 12px 16px; }
-    }
-    @media (max-width: 380px) {
-      .calendar-header, .calendar-grid { grid-template-columns: repeat(7, 1fr); gap: 3px; }
-      .day-card { min-height: 58px; padding: 8px 3px; }
-      .day-num { font-size: 0.95rem; }
-      .day-title { display: none; }
+      .today-feature-btn { display: block; width: 100%; padding: 12px 16px; }
     }
   </style>
 </head>
@@ -273,14 +284,9 @@
   <header>
     <div class="header-nav">
       <div class="edition-badge">August 2026 Edition</div>
-      <select class="archive-select" onchange="if(this.value) location.href = this.value;">
+      <select class="archive-select" id="archiveSelect" aria-label="Archive menu">
         <option value="">📁 Archive Menu</option>
         <option value="../index.html">Main Home</option>
-        <option value="../2026November/index.html">November 2026</option>
-        <option value="../2026October/index.html">October 2026</option>
-        <option value="../2026September/index.html">September 2026</option>
-        <option value="index.html">August 2026</option>
-        <option value="../2026July/index.html">July 2026</option>
       </select>
     </div>
     <h1>Still Waters</h1>
@@ -290,15 +296,12 @@
   <main>
     <p class="section-label">Select a day to read</p>
 
-    <!-- Today Feature / Notice -->
     <div id="todayFeature" class="today-feature" style="display:none;">
       <div class="today-feature-label">📅 Today’s Devotional</div>
       <h2 class="today-feature-title" id="todayFeatTitle"></h2>
-      <button class="today-feature-btn" id="todayFeatBtn">Read Today’s Devotional →</button>
+      <a class="today-feature-btn" id="todayFeatBtn" href="#">Read Today’s Devotional →</a>
     </div>
-    <div id="featureNotice" class="feature-notice" style="display:none;"></div>
 
-    <!-- Day-name row -->
     <div class="calendar-header">
       <div class="cal-day-name">Sun</div>
       <div class="cal-day-name">Mon</div>
@@ -312,121 +315,118 @@
     <div class="calendar-grid" id="calGrid"></div>
   </main>
 
-  <footer>&copy; 2026 Christ Discipleship Place, Lokoja</footer>
+  <footer id="siteFooter">&copy; 2026 Christ Discipleship Place, Lokoja</footer>
 
 <script>
-const data = [
-  { "day": 1, "title": "The Problem of Empty Hands", "ref": "Exodus 16:3" },
-  { "day": 2, "title": "Enough for Today", "ref": "Exodus 16:4" },
-  { "day": 3, "title": "The Outsiders Get Bread Too", "ref": "Psalm 145:16" },
-  { "day": 4, "title": "Grumbling and Gratitude", "ref": "Job 2:10" },
-  { "day": 5, "title": "The Desperate Outsider", "ref": "John 10:16" },
-  { "day": 6, "title": "The Test of Trust", "ref": "Deuteronomy 8:2–3" },
-  { "day": 7, "title": "Rest in His Provision", "ref": "Matthew 11:28–30" },
-  { "day": 8, "title": "God’s Unusual Providers", "ref": "John 6:8–9" },
-  { "day": 9, "title": "When Pride Almost Costs Everything", "ref": "2 Kings 5:14" },
-  { "day": 10, "title": "Healing at a Distance", "ref": "Matthew 8:10" },
-  { "day": 11, "title": "The Long-Term Sufferer", "ref": "Mark 5:34" },
-  { "day": 12, "title": "Healing and Forgiveness Together", "ref": "Psalm 103:3" },
-  { "day": 13, "title": "The Blind Who Cried Out", "ref": "Mark 10:52" },
-  { "day": 14, "title": "The Deaf Who Could Not Hear", "ref": "Hebrews 2:1" },
-  { "day": 15, "title": "Breaking Identity Chains", "ref": "Romans 8:16" },
-  { "day": 16, "title": "The Blood That Breaks Power", "ref": "Luke 22:20" },
-  { "day": 17, "title": "The God Who Fights for You", "ref": "Mark 4:39" },
-  { "day": 18, "title": "The Enemy’s Defeat", "ref": "Luke 10:19" },
-  { "day": 19, "title": "Out of the Wilderness", "ref": "Matthew 4:1–2" },
-  { "day": 20, "title": "The Danger of an Empty House", "ref": "Matthew 12:43–44" },
-  { "day": 21, "title": "Set Free to Serve", "ref": "Exodus 7:16" },
-  { "day": 22, "title": "The Broken Covenant", "ref": "Luke 22:61–62" },
-  { "day": 23, "title": "The Grief of Wandering", "ref": "Lamentations 3:22–23" },
-  { "day": 24, "title": "A Future and a Hope", "ref": "Jeremiah 29:11" },
-  { "day": 25, "title": "Rebuilding the Ruins", "ref": "Nehemiah 2:17" },
-  { "day": 26, "title": "The Second Chance", "ref": "John 21:17" },
-  { "day": 27, "title": "Restoration with Scars", "ref": "Haggai 2:9" },
-  { "day": 28, "title": "The Banquet Restored", "ref": "Revelation 19:9" },
-  { "day": 29, "title": "Can These Bones Live?", "ref": "Ezekiel 37:10" },
-  { "day": 30, "title": "The Foretaste", "ref": "Matthew 12:40" },
-  { "day": 31, "title": "The Firstborn from the Dead", "ref": "1 Corinthians 15:20" }
-];
+const editionYear = 2026;
+const targetMonthIndex = 7; // August
 
-// ─── Date Detection (Africa/Lagos, UTC+1) ─────────────────────────────────────────
-const nowLagos   = new Date(new Date().toLocaleString('en-US', { timeZone: 'Africa/Lagos' }));
-const todayYear  = nowLagos.getFullYear();
-const todayMonth = nowLagos.getMonth(); 
-const todayDay   = nowLagos.getDate();
+const [yStr, mStr, dStr] = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Africa/Lagos',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit'
+}).format(new Date()).split('-');
 
-const AUGUST = 7, YEAR = 2026; // Month 7 = August (0-indexed)
-let unlockedUpTo = 0; 
-let archiveMode  = false;
+const year  = Number(yStr);
+const month = Number(mStr) - 1;
+const day   = Number(dStr);
 
-if (todayYear > YEAR || (todayYear === YEAR && todayMonth > AUGUST)) {
-  archiveMode  = true; 
-  unlockedUpTo = 31;
-} else if (todayYear === YEAR && todayMonth === AUGUST) {
-  unlockedUpTo = todayDay; 
+const footerYear = year > 2026 ? year : 2026;
+document.getElementById('siteFooter').textContent = `\u00A9 ${footerYear} Christ Discipleship Place, Lokoja`;
+
+function monthKey(y, m) {
+  return y * 12 + m;
 }
 
-// ─── Today Feature / Notice ──────────────────────────────────────────────
-const todayFeature  = document.getElementById('todayFeature');
-const featureNotice = document.getElementById('featureNotice');
-
-if (archiveMode) {
-  featureNotice.style.display = 'block';
-  featureNotice.innerHTML = '📖 <strong>August 2026 Archive</strong><br>All 31 devotionals are available to read. Select any day below.';
-} else if (unlockedUpTo === 0) {
-  featureNotice.style.display = 'block';
-  featureNotice.innerHTML = '🕊️ <strong>Still Waters Daily Devotional</strong> August edition begins <strong>1 August 2026</strong>.<br>A new devotional unlocks every day.';
-} else {
-  const todayData = data[unlockedUpTo - 1];
-  document.getElementById('todayFeatTitle').textContent = todayData.title;
-  document.getElementById('todayFeatBtn').addEventListener('click', () => openDay(unlockedUpTo));
-  todayFeature.style.display = 'block';
-}
-
-// ─── Build Calendar Grid ───────────────────────────────────────────────────
-const grid = document.getElementById('calGrid');
-const START_DOW = 6; // Saturday (August 1, 2026 starts on Saturday)
-
-for (let i = 0; i < START_DOW; i++) {
-  const empty = document.createElement('div');
-  empty.className = 'cal-empty';
-  grid.appendChild(empty);
-}
-
-data.forEach(d => {
-  const isToday  = !archiveMode && (d.day === unlockedUpTo);
-  const isLocked = d.day > unlockedUpTo;
-
-  const card = document.createElement('div');
-  card.className = 'day-card' + (isToday ? ' today' : '') + (isLocked ? ' locked' : '');
-
-  if (!isLocked) {
-    card.setAttribute('tabindex', '0');
-    card.setAttribute('role', 'button');
-    card.setAttribute('aria-label', `August ${d.day}: ${d.title}`);
-    card.addEventListener('click', () => openDay(d.day));
-    card.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDay(d.day); }
-    });
-  } else {
-    card.setAttribute('aria-label', `August ${d.day}: not yet available`);
-    card.setAttribute('aria-disabled', 'true');
-  }
-
-  card.innerHTML = `
-    <div class="day-num">${d.day}</div>
-    <div class="day-title">${d.title}</div>
-    ${isToday  ? '<div class="today-badge">Today</div>' : ''}
-    ${isLocked ? '<div class="lock-icon">🔒</div>' : ''}
-  `;
-
-  grid.appendChild(card);
+const currentKey = monthKey(year, month);
+const archiveSelect = document.getElementById('archiveSelect');
+archiveSelect.addEventListener('change', function () {
+  if (this.value) window.location.href = this.value;
 });
 
-// ─── Direct Relative Navigation (Inside 2026August Folder) ───────────────
-function openDay(dayNum) {
-  window.location.href = `day${dayNum}.html`;
-}
+fetch('../editions.json')
+  .then(res => {
+    if (!res.ok) throw new Error('Could not load editions.json');
+    return res.json();
+  })
+  .then(editions => {
+    const startedArchive = editions.filter(ed => currentKey >= monthKey(ed.year, ed.month));
+    [...startedArchive].reverse().forEach(ed => {
+      const opt = document.createElement('option');
+      opt.value = `../${ed.folder}/index.html`;
+      opt.textContent = ed.label;
+      archiveSelect.appendChild(opt);
+    });
+
+    const currentEdition = editions.find(ed => ed.year === editionYear && ed.month === targetMonthIndex);
+    if (!currentEdition) return;
+
+    const monthData = currentEdition.data;
+    const startDow = new Date(editionYear, targetMonthIndex, 1).getDay();
+
+    let unlockedUpTo = 0;
+    const editionKey = monthKey(editionYear, targetMonthIndex);
+    if (currentKey > editionKey) {
+      unlockedUpTo = monthData.length;
+    } else if (currentKey === editionKey) {
+      unlockedUpTo = day;
+    }
+
+    if (year === editionYear && month === targetMonthIndex && day >= 1) {
+      const featuredDay = Math.min(day, monthData.length);
+      document.getElementById('todayFeatTitle').textContent = monthData[featuredDay - 1].title;
+      document.getElementById('todayFeatBtn').href = `day${featuredDay}.html`;
+      document.getElementById('todayFeature').style.display = 'block';
+    }
+
+    const grid = document.getElementById('calGrid');
+    for (let i = 0; i < startDow; i++) {
+      const empty = document.createElement('div');
+      empty.className = 'cal-empty';
+      grid.appendChild(empty);
+    }
+
+    monthData.forEach(d => {
+      const isToday  = (year === editionYear && month === targetMonthIndex && d.day === day);
+      const isLocked = d.day > unlockedUpTo;
+
+      const card = document.createElement(isLocked ? 'div' : 'a');
+      card.className = 'day-card' + (isToday ? ' today' : '') + (isLocked ? ' locked' : '');
+      if (!isLocked) {
+        card.href = `day${d.day}.html`;
+      } else {
+        card.setAttribute('aria-disabled', 'true');
+      }
+
+      const numEl = document.createElement('div');
+      numEl.className = 'day-num';
+      numEl.textContent = String(d.day);
+
+      const titleEl = document.createElement('div');
+      titleEl.className = 'day-title';
+      titleEl.textContent = d.title;
+
+      card.append(numEl, titleEl);
+
+      if (isToday) {
+        const badgeEl = document.createElement('div');
+        badgeEl.className = 'today-badge';
+        badgeEl.textContent = 'Today';
+        card.appendChild(badgeEl);
+      }
+
+      if (isLocked) {
+        const lockEl = document.createElement('div');
+        lockEl.className = 'lock-icon';
+        lockEl.setAttribute('aria-hidden', 'true');
+        lockEl.textContent = '\u{1F512}';
+        card.appendChild(lockEl);
+      }
+
+      grid.appendChild(card);
+    });
+  });
 </script>
 </body>
 </html>
